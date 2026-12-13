@@ -2,6 +2,8 @@
 
 A small phishing email analyzer. Upload an `.eml` file or paste raw email text and PhishGuard gives you a risk score from 0 to 100, a verdict (Safe, Suspicious or Malicious) and a list of findings that explain the score.
 
+**Live demo:** https://phishguard-scan-virid.vercel.app
+
 It is a student portfolio project. The code is kept simple on purpose so it is easy to read and explain.
 
 ## The problem
@@ -142,13 +144,13 @@ docker build -t phishguard .
 docker run --rm -p 8000:8000 phishguard
 ```
 
-I did not deploy this project. If you want to host it for free, these steps should work. Free plans change often, so check each provider's current terms first.
+The live demo runs on Vercel (`index.py` and `vercel.json` are the only files it needs). To host it somewhere else for free, these steps should work. Free plans change often, so check each provider's current terms first.
 
 - **Render**: create a new *Web Service* from your GitHub repo, choose *Docker* as the runtime and the free instance type. Render sets the `PORT` variable and the Dockerfile already reads it.
 - **Hugging Face Spaces**: create a *Docker* Space and push the repo. Add `app_port: 7860` to the README front matter of the Space and set the environment variable `PORT=7860`.
 - **Fly.io**: run `fly launch` in the repo, accept the Dockerfile, then `fly deploy`.
 
-On these hosts the disk is usually temporary, so `logs/phishguard.jsonl` is lost when the app restarts.
+On these hosts (and on Vercel) the disk is temporary, so `logs/phishguard.jsonl` is lost when the app restarts.
 
 ## Limitations
 
