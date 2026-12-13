@@ -10,7 +10,7 @@ done)
 [ -n "$PY" ] || { echo "Python 3.10+ is required. Please install it first."; exit 1; }
 
 [ -d .venv ] || "$PY" -m venv .venv
-.venv/bin/pip install -q -r backend/requirements.txt
+.venv/bin/pip install -q -r backend/requirements-dev.txt
 
 if [ ! -d frontend/dist ]; then
   (cd frontend && npm install --no-audit --no-fund && npm run build)

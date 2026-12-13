@@ -37,7 +37,7 @@ export default function ResultsScreen({ report, onAgain }: { report: Report; onA
           <ul className="space-y-3">
             {report.findings.map((f, i) => (
               <motion.li
-                key={f.rule_id}
+                key={`${f.rule_id}-${i}`}
                 initial={reduce ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: reduce ? 0 : 0.5 + i * 0.15, duration: 0.3 }}

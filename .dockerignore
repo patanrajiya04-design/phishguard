@@ -1,0 +1,8 @@
+.venv
+.git
+**/node_modules
+frontend/dist
+logs/*.jsonl
+**/__pycache__
+backend/tests
+docs

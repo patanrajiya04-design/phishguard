@@ -17,7 +17,7 @@ def write_log(report: dict) -> None:
         "verdict": report["verdict"],
         "score": report["score"],
         "sender_domain": report["sender_domain"],
-        "triggered_rules": [f["rule_id"] for f in report["findings"]],
+        "triggered_rules": list(dict.fromkeys(f["rule_id"] for f in report["findings"])),
     }
     path = log_path()
     path.parent.mkdir(parents=True, exist_ok=True)
