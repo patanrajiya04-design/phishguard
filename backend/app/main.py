@@ -3,12 +3,15 @@ import json
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.staticfiles import StaticFiles
 
 from app.logger import write_log
 from app.parser import MAX_BYTES, InvalidEmail, parse_email
 from app.scoring import analyze
 
-SAMPLES_DIR = Path(__file__).resolve().parents[2] / "samples"
+ROOT = Path(__file__).resolve().parents[2]
+SAMPLES_DIR = ROOT / "samples"
+FRONTEND_DIST = ROOT / "frontend" / "dist"
 
 app = FastAPI(title="PhishGuard", version="0.1.0")
 
@@ -56,3 +59,9 @@ def analyze_sample(sample_id: str) -> dict:
     if entry is None:
         raise HTTPException(status_code=404, detail="Unknown sample.")
     return _run((SAMPLES_DIR / entry["file"]).read_bytes())
+
+
+# Serve the built React app from the same server, so one command runs everything.
+# This is added last so the /api routes above win.
+if FRONTEND_DIST.exists():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIST, html=True), name="frontend")

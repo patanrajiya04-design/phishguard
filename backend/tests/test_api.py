@@ -64,5 +64,6 @@ def test_rejects_bad_input():
 
 
 def test_unknown_sample():
-    assert client.post("/api/samples/..%2Fetc/analyze").status_code == 404
+    # An encoded slash never matches the route, so it must not succeed.
+    assert client.post("/api/samples/..%2Fetc/analyze").status_code in (404, 405)
     assert client.post("/api/samples/nope/analyze").status_code == 404
