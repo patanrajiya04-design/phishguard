@@ -1,0 +1,14 @@
+From: "PayPal Security" <security@paypa1.example.net>
+To: customer@example.com
+Reply-To: recover@example.org
+Subject: URGENT: your account has been locked
+Return-Path: <bounce@example.org>
+Authentication-Results: mx.example.com; spf=fail smtp.mailfrom=example.org; dkim=none; dmarc=fail header.from=paypa1.example.net
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>We noticed unusual activity. Your account has been locked.</p>
+<p>Verify your account immediately to avoid suspension:</p>
+<p><a href="http://192.0.2.44/paypa1/login">https://www.paypal.com/signin</a></p>
+</body></html>

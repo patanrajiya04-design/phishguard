@@ -1,0 +1,8 @@
+[
+  {"id": "clean-meeting", "file": "01-clean-meeting.eml", "title": "Team meeting notes", "description": "Normal internal email. All authentication passes.", "expected_verdict": "Safe"},
+  {"id": "newsletter", "file": "02-newsletter.eml", "title": "Weekly newsletter", "description": "HTML newsletter from a mail service. Subdomain bounce address is normal.", "expected_verdict": "Safe"},
+  {"id": "parcel-borderline", "file": "03-parcel-borderline.eml", "title": "Parcel tracking (borderline)", "description": "Soft SPF fail, different bounce domain and a short link. Could be real, deserves a look.", "expected_verdict": "Suspicious"},
+  {"id": "boss-gift-cards", "file": "06-boss-gift-cards.eml", "title": "Boss asks for gift cards", "description": "No attachments or links. Urgent wording and a different Reply-To domain are classic CEO fraud.", "expected_verdict": "Suspicious"},
+  {"id": "lookalike-login", "file": "04-lookalike-login.eml", "title": "Fake account-locked notice", "description": "Lookalike sender, failed authentication, IP-address link that hides behind fake text.", "expected_verdict": "Malicious"},
+  {"id": "invoice-attachment", "file": "05-invoice-attachment.eml", "title": "Invoice with .pdf.exe", "description": "Failed authentication and a program disguised as a PDF.", "expected_verdict": "Malicious"}
+]

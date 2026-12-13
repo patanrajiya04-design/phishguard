@@ -1,0 +1,14 @@
+From: Example News <news@example.org>
+To: reader@example.com
+Subject: Your weekly digest
+Return-Path: <bounce@mail.example.org>
+Authentication-Results: mx.example.com; spf=pass smtp.mailfrom=mail.example.org; dkim=pass header.d=example.org; dmarc=pass header.from=example.org
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<h1>This week at Example News</h1>
+<p>Read the <a href="https://www.example.org/articles/42">top story</a> or visit
+<a href="https://www.example.org/archive">www.example.org/archive</a>.</p>
+<p><a href="https://www.example.org/unsubscribe">Unsubscribe</a></p>
+</body></html>

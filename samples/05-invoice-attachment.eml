@@ -1,0 +1,20 @@
+From: Accounts <billing@example.net>
+To: finance@example.com
+Subject: Invoice 7731 attached
+Return-Path: <bounce@example.org>
+Authentication-Results: mx.example.com; spf=fail smtp.mailfrom=example.org; dkim=fail header.d=example.net; dmarc=fail header.from=example.net
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="sep"
+
+--sep
+Content-Type: text/plain; charset=utf-8
+
+Please see the attached invoice and open it today.
+
+--sep
+Content-Type: application/octet-stream; name="invoice-7731.pdf.exe"
+Content-Disposition: attachment; filename="invoice-7731.pdf.exe"
+Content-Transfer-Encoding: base64
+
+VGhpcyBpcyBhIGhhcm1sZXNzIHRleHQgcGxhY2Vob2xkZXIsIG5vdCBhIHByb2dyYW0u
+--sep--

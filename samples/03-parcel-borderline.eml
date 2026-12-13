@@ -1,0 +1,13 @@
+From: Example Parcels <tracking@example.net>
+To: customer@example.com
+Subject: Your parcel is on its way
+Return-Path: <bounce@mailer.example.org>
+Authentication-Results: mx.example.com; spf=softfail smtp.mailfrom=mailer.example.org; dkim=pass header.d=example.net; dmarc=pass header.from=example.net
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+Your parcel will arrive tomorrow. Track it here: https://bit.ly/example-track
+
+Example Parcels
